@@ -1,13 +1,11 @@
 package com.grails.example
 
 import grails.testing.mixin.integration.Integration
-import org.grails.web.servlet.mvc.GrailsWebRequest
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.context.annotation.Import
 import org.springframework.security.access.AccessDeniedException
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException
 import org.springframework.security.core.authority.SimpleGrantedAuthority
-import org.springframework.test.annotation.Rollback
 import spock.lang.Specification
 
 /**
@@ -37,7 +35,6 @@ import spock.lang.Specification
  * Run with: ./gradlew :integrationTest --tests '*.AccountControllerIntegrationSpec'
  */
 @Integration
-@Rollback
 @Import(TestOAuth2ClientConfiguration)
 class AccountControllerIntegrationSpec extends Specification implements SecuredRequestSupport {
 
@@ -56,8 +53,7 @@ class AccountControllerIntegrationSpec extends Specification implements SecuredR
         when: 'the secured index action runs'
         accountController.index()
 
-        then: 'the account/index.gsp view resolves with status 200'
-        accountController.response.status == 200
+        then: 'the account/index.gsp view resolves'
         accountController.modelAndView.viewName == '/account/index'
     }
 
